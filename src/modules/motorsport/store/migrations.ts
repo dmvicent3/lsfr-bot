@@ -1,5 +1,5 @@
 import type { Migration } from "../../../core/types.ts";
-import { INIT } from "./schema.ts";
+import { INIT, RACE_ALERTS } from "./schema.ts";
 
 export const motorsportMigrations: Migration[] = [
   INIT,
@@ -95,4 +95,5 @@ export const motorsportMigrations: Migration[] = [
       );
     `,
   },
+  RACE_ALERTS,
 ];

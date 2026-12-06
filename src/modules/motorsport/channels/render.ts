@@ -1,5 +1,6 @@
 import type { WeatherMap, PredictionCounts, SchedulePayload } from "./types.ts";
 import { type APIButtonComponentWithCustomId, ButtonStyle, ComponentType } from "discord.js";
+import { raceOf } from "../pings/race-alert.ts";
 import { isPredictable } from "../predictions/predictions.ts";
 import type { SeriesInfo } from "../types.ts";
 import type { EventSchedule, Session } from "../types.ts";
@@ -51,7 +52,7 @@ const button = (customId: string, label: string): APIButtonComponentWithCustomId
   style: ButtonStyle.Secondary,
 });
 
-/** Season pings always; reminders and predictions when the event has sessions for them. */
+/** Season pings always; reminders, the race alert and predictions when the event has sessions for them. */
 function scheduleButtons(
   info: SeriesInfo,
   event: EventSchedule | null,
@@ -62,6 +63,12 @@ function scheduleButtons(
 
   if (event.sessions.some((s) => s.pingable)) {
     buttons.push(button(`motorsport:remindmenu:${info.key}:${event.eventId}`, "⏰ Remind me…"));
+  }
+
+  if (raceOf(event)) {
+    buttons.push(
+      button(`motorsport:racealert:${info.key}:${event.eventId}`, "⏱️ 5 min before race"),
+    );
   }
 
   if (event.sessions.some((s) => isPredictable(info.key, s.sessionId))) {

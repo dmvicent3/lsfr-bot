@@ -43,3 +43,17 @@ export const INIT: Migration = {
       );
     `,
 };
+
+/** Opt-in one-time pings 5 minutes before a race. */
+export const RACE_ALERTS: Migration = {
+  id: "motorsport-008-race-alerts",
+  sql: `
+    CREATE TABLE motorsport_race_alerts (
+      user_id TEXT NOT NULL,
+      series TEXT NOT NULL,
+      event_id TEXT NOT NULL,
+      session_id TEXT NOT NULL,
+      PRIMARY KEY (user_id, series, event_id, session_id)
+    );
+  `,
+};

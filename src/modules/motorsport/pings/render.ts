@@ -70,3 +70,16 @@ export function renderPing(p: PingInput): PingPayload | null {
     allowedMentions: { roles, users },
   };
 }
+
+/** The opt-in race alert: mentions only the people who asked for it. */
+export function renderRaceAlert(session: Session, userIds: string[]): PingPayload | null {
+  if (userIds.length === 0) return null;
+
+  const mentions = userIds.map((id) => `<@${id}>`).join(" ");
+  const { eventName, title, start } = session;
+
+  return {
+    content: `${mentions} 🚦 ${eventName} ${title} starts ${timestamp(start, "R")}`,
+    allowedMentions: { roles: [], users: userIds },
+  };
+}

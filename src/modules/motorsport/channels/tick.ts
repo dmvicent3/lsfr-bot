@@ -5,6 +5,7 @@ import { currentEvent, shouldRename } from "./decisions.ts";
 import { fetchSeriesChannel, fetchSeriesRole } from "./lookup.ts";
 import { updatePinned } from "./pinned.ts";
 import { deleteSeriesChannel } from "./setup.ts";
+import { sendRaceAlerts } from "../pings/race-alert-send.ts";
 import { sendPings } from "../pings/send.ts";
 import type { TickRun } from "../pings/types.ts";
 import type { MotorsportRepo } from "../repo.ts";
@@ -12,7 +13,7 @@ import { channelName } from "../time.ts";
 import type { Followed } from "../types.ts";
 
 /**
- * One series' minute: pings due sessions, moves the pinned schedule on to the next event and
+ * One series' minute: pings due sessions and race alerts, moves the pinned schedule on to the next event and
  * renames the channel. A deleted channel or role unfollows the series.
  */
 export async function tickSeries(run: TickRun): Promise<void> {
@@ -32,6 +33,7 @@ export async function tickSeries(run: TickRun): Promise<void> {
 
   // Pings first: they are time-critical, the rename is cosmetic.
   await sendPings(run, channel, role);
+  await sendRaceAlerts(run, channel);
 
   const sessions = repo.sessions.list(f.series);
 

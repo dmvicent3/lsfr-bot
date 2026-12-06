@@ -45,13 +45,14 @@ describe("renderSchedule", () => {
     expect(lines.at(-1)?.startsWith("🔔 **Race**")).toBe(true);
   });
 
-  test("has season-pings, remind-me and predict buttons", () => {
+  test("has season-pings, remind-me, race-alert and predict buttons", () => {
     const { components } = renderSchedule(f1, event);
     expect(components).toHaveLength(1);
     const ids = (components[0]?.components ?? []).map((c) => ("custom_id" in c ? c.custom_id : ""));
     expect(ids).toEqual([
       "motorsport:pings:f1",
       "motorsport:remindmenu:f1:chinese-grand-prix",
+      "motorsport:racealert:f1:chinese-grand-prix",
       "motorsport:predictmenu:f1:chinese-grand-prix",
     ]);
   });
